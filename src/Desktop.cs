@@ -65,11 +65,16 @@ public partial class Widget
         if (snap) { o.X = r.L; o.Y = r.T; }
         if (o.X.HasValue && o.Y.HasValue) area = Forms.Screen.FromPoint(new(o.X.Value, o.Y.Value)).WorkingArea;
         int x = o.X ?? (area.Left + (area.Width - w) / 2), y = o.Y ?? (area.Top + 20);
+        if (placed && !snap)
+        {
+            if (o.AnchorRight) x = area.Right - w;
+            if (o.AnchorBottom) y = area.Bottom - h;
+        }
         int d = snap ? 18 : 0;
         x = Bounds.Fit(x, area.Left, area.Right - w, d); y = Bounds.Fit(y, area.Top, area.Bottom - h, d);
         if (!placed || snap) { o.X = x; o.Y = y; placed = true; }
         if (x != r.L || y != r.T) SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0, 0x15);
-        if (snap) Save();
+        if (snap) { o.AnchorRight = x + w == area.Right; o.AnchorBottom = y + h == area.Bottom; Save(); }
     }
     void Register()
     {
@@ -112,8 +117,8 @@ public partial class Widget
         Topmost = o.Top || o.Game;
         int style = GetWindowLong(hwnd, -20) | 0x08000000 | 0x80;
         SetWindowLong(hwnd, -20, o.Game || o.Through ? style | 32 : style & ~32);
-        temporary = false;
-        Resize(o.Game ? 0 : o.Mode); Theme(); Register();
+        CancelTimers();
+        Theme(); Resize(o.Game ? 0 : o.Mode); Register();
         Pin.ToolTip = T("Pin layout", "Закрепить режим"); Small.ToolTip = T("Island", "Островок"); Prefs.ToolTip = T("Settings", "Настройки");
         Vol.IsEnabled = o.Volume; Vol.ToolTip = T("System volume · wheel or click", "Громкость системы · колесо или щелчок");
         Fav.ToolTip = T("Windows media sessions do not expose Likes", "Медиасессии Windows не поддерживают лайки");
@@ -134,7 +139,7 @@ public partial class Widget
         if (o.Through || o.Game) Item(T("Enable mouse", "Включить мышь"), () => { o.Game = o.Through = false; Apply(); Save(); });
         Item(T("Settings", "Настройки"), Settings); Item(T("Check updates", "Проверить обновления"), () => Check(true));
         Item(T("Exit", "Выход"), () => { exiting = true; Application.Current.Shutdown(); });
-        menu.Closed += (_, _) => Dispatcher.InvokeAsync(menu.Dispose, DispatcherPriority.Background);
+        MenuOpened(); menu.Closed += (_, _) => { MenuClosed(); Dispatcher.InvokeAsync(menu.Dispose, DispatcherPriority.Background); };
         menu.Show(Forms.Cursor.Position);
     }
     void Notify(string msg)
@@ -150,4 +155,3 @@ public partial class Widget
         tray.Visible = false; tray.Icon?.Dispose(); tray.Dispose(); Save();
     }
 }
-

@@ -6,3 +6,4 @@
 6. Passed 15 checks and UI smoke at default scale. Live modified client provided metadata, artwork, play and pause. Replaced conflicting hide shortcut with Ctrl+Alt+Shift+M. See QA report for remaining work.
 7. Packaged unsigned x64 beta. Installer, reinstall, hash verification and removal passed. Documentation, CI and notices ready. Next: release audit.
 8. Published v0.1.0-beta.1. Clean restore and build, history scan, NuGet audit, package checks and both Windows CI jobs passed. Anonymous downloads returned HTTP 200 and matched all local hashes. Stable release pending manual matrix in docs/QA.md, memory optimization and integration gaps. CI follow-up: update the pinned checkout action to remove its Node 20 warning.
+9. Beta 2 UI implemented. Per-pixel glass, reversible hover state, calibrated spectrum, settings and live visual tests passed. Packaging and public verification next.

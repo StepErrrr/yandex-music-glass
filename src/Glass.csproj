@@ -3,7 +3,7 @@
 <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
 <RuntimeIdentifier>win-x64</RuntimeIdentifier><DebugType>none</DebugType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
 <AssemblyName>YandexMusicGlass</AssemblyName><Nullable>enable</Nullable>
-<ApplicationIcon>../assets/glass.ico</ApplicationIcon><Version>0.1.0-beta.1</Version><ApplicationManifest>app.manifest</ApplicationManifest>
+<ApplicationIcon>../assets/glass.ico</ApplicationIcon><Version>0.1.0-beta.2</Version><ApplicationManifest>app.manifest</ApplicationManifest>
 <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
 </PropertyGroup>
 <ItemGroup><PackageReference Include="NAudio.Wasapi" Version="2.3.0" /></ItemGroup>

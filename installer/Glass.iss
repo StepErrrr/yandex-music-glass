@@ -1,8 +1,8 @@
 [Setup]
 AppId=YandexMusicGlass
 AppName=Yandex Music Glass
-AppVersion=0.1.0-beta.1
-VersionInfoVersion=0.1.0.1
+AppVersion=0.1.0-beta.2
+VersionInfoVersion=0.1.0.2
 DefaultDirName={localappdata}\Programs\YandexMusicGlass
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
