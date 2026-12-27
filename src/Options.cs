@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 namespace Glass;
 public sealed class Options {
- public static readonly string Folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YandexMusicGlass");
+ public static string Folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YandexMusicGlass");
  public bool Russian=CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ru", Top=true,Auto=true,Hover=true,Pin,Lock,Through,Game,Light,Reduced,Colors=true,Remember=true,HideIdle,Lyrics=true,Flash,Check,AutoSource=true,Volume=true;
  public int Mode=0,Scale=100,Opacity=94,Radius=26,Diffuse=60,Shine=45,Speed=100,Delay=1600,Font=17,Style=1,Sensitivity=100,Intensity=85,Fps=30,Power=1,Theme=0,Interval=7;
  public int? X,Y;
