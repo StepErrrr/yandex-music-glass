@@ -4,3 +4,4 @@
 4. Added WASAPI FFT, waveform, endpoint volume and timed or plain local lyrics. Build passed. Like unavailable in GSMTC.
 5. Desktop controls, bilingual settings, tray, positioning, optional startup and GitHub release-page checks compile. Next: QA.
 6. Passed 15 checks and UI smoke at default scale. Live modified client provided metadata, artwork, play and pause. Replaced conflicting hide shortcut with Ctrl+Alt+Shift+M. See QA report for remaining work.
+7. Packaged unsigned x64 beta. Installer, reinstall, hash verification and removal passed. Documentation, CI and notices ready. Next: release audit.
