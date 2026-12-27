@@ -3,3 +3,4 @@
 3. Layered glass, artwork palettes and three animated layouts built. Process launch passed. Desktop and audio wiring next.
 4. Added WASAPI FFT, waveform, endpoint volume and timed or plain local lyrics. Build passed. Like unavailable in GSMTC.
 5. Desktop controls, bilingual settings, tray, positioning, optional startup and GitHub release-page checks compile. Next: QA.
+6. Passed 15 checks and UI smoke at default scale. Live modified client provided metadata, artwork, play and pause. Replaced conflicting hide shortcut with Ctrl+Alt+Shift+M. See QA report for remaining work.
