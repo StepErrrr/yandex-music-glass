@@ -1,1 +1,7 @@
 WPF on .NET 10 LTS. Layered transparent HWND for capsule corners and pass-through, simulated glass to avoid desktop capture. GSMTC controls expose neither a favorite state nor lyrics. Only exact desktop identities are automatic. Browser sessions require explicit selection. Use local LRC, WASAPI default output and explicitly labeled endpoint volume. No account API or network listener.
+
+## Beta 2 surface and motion
+
+WPF renders premultiplied per-pixel alpha on a layered HWND. Keep this shape for the capsule and pass-through. DWM's [system backdrop](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwm_systembackdrop_type) operates over the window bounds. [System corner rounding](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/ui/apply-rounded-corners) excludes per-pixel alpha windows and [legacy blur](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/nf-dwmapi-dwmenableblurbehindwindow) no longer produces blur on current Windows. This implementation uses alpha, artwork light and gradients without a native blur path or screen capture.
+
+A single animated Reveal property drives the inner layout. The outer HWND reserves the larger footprint during transitions, avoiding an expensive layered window resize for every frame. Input timers are disarmed during capture, popups and settings. Pin and pass-through suppress hover. FFT results are retained across render frames and expire on silence. A decaying reference, log compression and time-based attack/release smooth different frame rates.

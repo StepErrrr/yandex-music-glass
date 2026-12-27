@@ -1,4 +1,22 @@
-# Beta 1 verification
+# Beta 2 verification
+
+Windows 11 x64, Core i5-12400F and RTX 3070. Clean locked Release build with no warnings. NuGet reported no known vulnerabilities. The application executable launched and responded. All 481 ZIP files matched the publish folder. Installer compiled, installation was not repeated over an existing user installation.
+
+- 17 deterministic checks and 34 total checks in the interactive motion run. Input traces invoke the widget's real pointer handler under WPF while excluding physical mouse interference. Verified short entry rejection, delayed opening, leave cancellation, collapse, reversal, menu hold, pin, temporary track expansion, reduced motion, disabled hover and pass-through. The final trace saw 48 distinct widths including endpoints, returned to the original anchor and left the foreground unchanged. This is not a sustained FPS measurement.
+- Actual WPF output was rendered against controlled light, dark and colorful test surfaces. A base pixel changed from alpha 144 to 83 when opacity was reduced from 56 to 32. The GIF contains 35 frames from that UI. The smaller spectrum recording contains 32 frames of the application scope during actual WASAPI playback, without audio, title or cover.
+- Settings persistence, seven settings pages, picker popup, live opacity, hotkey registration and mouse pass-through toggling passed. Detected the modified desktop session and artwork, exercised play/pause, observed a nonzero signal in standard mode and returned to pause.
+
+| Condition | Sample | CPU | Working set |
+|---|---:|---:|---:|
+| Published portable process, idle | 10 s | 0.000% at measurement resolution | 130.3 MiB |
+| Release test host, expanded idle | 6 s | 1.193% | 163.7 MiB |
+| Release test host, expanded playback | 6 s | 1.758% | 170.4 MiB |
+| Release test host, standard playback | 6 s | 1.996% | 169.6 MiB |
+| Release test host, compact playback | 6 s | 1.408% | 176.2 MiB |
+
+Short CPU samples use total machine capacity. Test host memory includes rendering and GIF encoding. The busiest process GPU engine in one playback test sample reported 2%. No game performance or long-run GPU claims. Manual checks from beta 1 still apply, especially official clients, actual cursor use on multiple monitors, live track transitions, game behavior and upgrades.
+
+## Historical beta 1 verification
 
 Windows 11 Pro x64 build 26300, Core i5-12400F, GeForce RTX 3070. .NET SDK 10.0.405. No application signing certificate used.
 
