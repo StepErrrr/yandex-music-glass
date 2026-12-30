@@ -21,7 +21,7 @@ public partial class Widget
     static readonly DependencyProperty RevealProperty = DependencyProperty.Register(
         "Reveal", typeof(double), typeof(Widget), new PropertyMetadata(0d, (d, e) => ((Widget)d).ArrangeGlass((double)e.NewValue)));
     bool Passive => o.Through || o.Game || !IsVisible;
-    bool Busy => moving || seeking || menus > 0 || settings != null || IsMouseCaptureWithin;
+    bool Busy => resume.IsEnabled || moving || seeking || menus > 0 || settings != null || IsMouseCaptureWithin;
 
     void InitMotion()
     {
@@ -132,7 +132,7 @@ public partial class Widget
         double current = (double)GetValue(RevealProperty);
         int old = mode; mode = n;
         zoom.ScaleX = zoom.ScaleY = o.Scale / 100d;
-        Lines.Visibility = ShowIf(o.Lyrics); During.FontSize = o.Font;
+        Lines.Visibility = ShowIf(o.Lyrics); During.FontSize = Math.Min(20, o.Font);
         Expand.Content = n == 2 ? "\uE70E" : "\uE70D"; Pin.Opacity = o.Pin ? 1 : .6;
         Pin.Foreground = o.Pin ? accent : Foreground;
         bool animate = old >= 0 && Motion && Math.Abs(current - n) > .001;
@@ -166,6 +166,8 @@ public partial class Widget
     }
     void FinishPhase()
     {
+        if (mode == 0 || mode == 1) Artist.Text = ArtistLabel();
+        if (mode == 2) _ = Dispatcher.InvokeAsync(() => Center(false), DispatcherPriority.Loaded);
         Width = Host.Width + 14; Height = Host.Height + 14;
         phase = mode == 0 ? Phase.Compact : o.Pin ? Phase.Pinned : Phase.Expanded;
         Arm(); Progress();
@@ -173,7 +175,7 @@ public partial class Widget
     Size SizeFor(double value)
     {
         double t = Math.Clamp(value, 0, 1), lyrics = Math.Clamp(value - 1, 0, 1);
-        return new((274 + 90 * t + 36 * lyrics) * o.Scale / 100d, (52 + 103 * t + 189 * lyrics) * o.Scale / 100d);
+        return new((274 + 90 * t + 36 * lyrics) * o.Scale / 100d, (52 + 103 * t + (o.Lyrics ? 315 : 90) * lyrics + PreviewHeight * t * (1 - lyrics)) * o.Scale / 100d);
     }
     void ArrangeGlass(double value)
     {
@@ -195,6 +197,9 @@ public partial class Widget
         Transport.Opacity = Math.Clamp((t - .72) / .28, 0, 1); Controls.IsHitTestVisible = t > .9;
         Mini.Width = 54 - 12 * t;
         Mini.Opacity = 1 - lyrics;
+        PreviewLines.Visibility = ShowIf(PreviewHeight > 0 && t > .7 && lyrics < 1);
+        PreviewLines.Height = Math.Max(0, PreviewHeight * t * (1 - lyrics) - 6);
+        PreviewLines.Opacity = o.LyricOpacity / 100d * (1 - lyrics);
         More.Visibility = ShowIf(lyrics > 0);
         More.Opacity = lyrics; More.IsHitTestVisible = lyrics > .9;
         Gloss.Opacity = Math.Clamp(o.Shine / 100d * (1 + .35 * Math.Sin(t * Math.PI)), 0, 1);

@@ -65,7 +65,7 @@ public partial class Widget
         {
             var text = new TextBlock { Text = name + "   " + value, Margin = new(0, 10, 0, 3) }; pane.Children.Add(text);
             var slider = new Slider { Template = (ControlTemplate)FindResource("Level"), IsMoveToPointEnabled = true, Minimum = min, Maximum = max, Value = value, IsSnapToTickEnabled = true, TickFrequency = max > 500 ? 25 : 1 };
-            slider.ValueChanged += (_, _) => { set((int)slider.Value); text.Text = name + "   " + (int)slider.Value; Resize(o.Game ? 0 : mode); Theme(); };
+            slider.ValueChanged += (_, _) => { set((int)slider.Value); text.Text = name + "   " + (int)slider.Value; Resize(o.Game ? 0 : mode); Theme(); StyleLyrics(); };
             slider.LostMouseCapture += (_, _) => Save(); pane.Children.Add(slider);
         }
         void Page()
@@ -106,6 +106,12 @@ public partial class Widget
                     var source = new Button { Content = T("Choose session", "Выбрать сеанс"), Padding = new(7) }; source.Click += (_, _) => Choose(source); pane.Children.Add(source);
                     Flag(T("System volume control", "Управление системной громкостью"), o.Volume, v => o.Volume = v);
                     Flag(T("Show lyrics", "Показывать текст"), o.Lyrics, v => o.Lyrics = v);
+                    Label(T("Online lookup sends the selected session’s title, artist, album and duration to LRCLIB, including manually selected browsers. Results stay in memory.", "Онлайн-поиск отправляет LRCLIB название, исполнителя, альбом и длительность выбранного трека, в том числе из браузера. Текст остаётся в памяти."));
+                    Flag(T("Look up automatically · LRCLIB", "Искать автоматически · LRCLIB"), o.OnlineLyrics, v => o.OnlineLyrics = v);
+                    Flag(T("Island · current line", "Островок · текущая строка"), o.IslandLyrics, v => o.IslandLyrics = v);
+                    Flag(T("Standard · three lines", "Обычный режим · три строки"), o.StandardLyrics, v => o.StandardLyrics = v);
+                    Range(T("Timing, ms (+ earlier)", "Сдвиг, мс (+ раньше)"), o.LyricOffset, -10000, 10000, v => o.LyricOffset = v);
+                    Range(T("Lyric opacity %", "Непрозрачность текста %"), o.LyricOpacity, 40, 100, v => o.LyricOpacity = v);
                     Range(T("Text size", "Размер текста"), o.Font, 12, 24, v => o.Font = v);
                     ButtonRow(T("Import LRC or TXT", "Загрузить LRC или TXT"), ImportFile);
                     Label(T("Likes are unavailable via Windows media controls.", "Управление лайками недоступно через Windows.")); break;

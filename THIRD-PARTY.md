@@ -6,3 +6,7 @@ Microsoft .NET and Windows Desktop runtime copies are accompanied by their licen
 Inno Setup by Jordan Russell and Martijn Laan is used for installation. https://jrsoftware.org/isinfo.php
 
 Yandex Music Glass is an independent, unofficial project and is not affiliated with Yandex or Apple. All trademarks belong to their respective owners.
+
+YamlDotNet 18.1.2 · Copyright (c) Antoine Aubry and contributors. MIT, with the full permission grant and disclaimer in LICENSE. https://github.com/aaubry/YamlDotNet
+
+Optional LRCLIB access uses https://lrclib.net/docs under https://lrclib.net/terms. No provider content is distributed. Lyrics rights belong to their respective owners.

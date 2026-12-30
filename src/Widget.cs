@@ -50,8 +50,8 @@ public partial class Widget : Window
         Source.Click += (_, _) => Choose(Source);
         timer.Interval = TimeSpan.FromMilliseconds(250); timer.Tick += (_, _) => Progress();
         Loaded += async (_, _) => { Desktop(); Apply(); Place(false); Animate(Host, OpacityProperty, 0, 1); await media.Start(); };
-        Closed += (_, _) => { timer.Stop(); CancelTimers(); media.Dispose(); Shutdown(); };
-        IsVisibleChanged += (_, _) => { if (!IsVisible) { inside = false; CancelTimers(); if (IsLoaded) Resize(mode); } else Arm(); Activity(); };
+        Closed += (_, _) => { timer.Stop(); StopLyrics(); CancelTimers(); media.Dispose(); Shutdown(); };
+        IsVisibleChanged += (_, _) => { if (!IsVisible) { Notice.BeginAnimation(OpacityProperty, null); inside = false; CancelTimers(); if (IsLoaded) Resize(mode); } else Arm(); Activity(); };
         Resize(o.Game ? 0 : o.Mode); Theme();
     }
     void Theme()
@@ -76,11 +76,11 @@ public partial class Widget : Window
     }
     void Update()
     {
-        string key = media.Id + "|" + media.Artist + "|" + media.Title;
+        string key = media.Id + "\0" + media.Artist + "\0" + media.Title + "\0" + media.Album;
         if (key != track)
         {
             bool flash = track != "" && media.Title.Length > 0 && media.Selected;
-            track = key; LoadLyrics(); Animate(Names, OpacityProperty, 0, 1);
+            track = key; Animate(Names, OpacityProperty, 0, 1);
             var slide = new TranslateTransform(); Names.RenderTransform = slide; Animate(slide, TranslateTransform.YProperty, 6, 0);
             if (flash) Flash();
         }
@@ -96,8 +96,9 @@ public partial class Widget : Window
             Cover.Background = media.Art == null ? new SolidColorBrush(Color.FromArgb(42, 160, 160, 190)) : new ImageBrush(media.Art) { Stretch = Stretch.UniformToFill };
             Note.Visibility = ShowIf(media.Art == null); Animate(Cover, OpacityProperty, 0, 1); Theme();
         }
+        EnsureLyrics();
         Song.Text = string.IsNullOrWhiteSpace(media.Title) ? "Yandex Music Glass" : media.Title;
-        Artist.Text = media.Selected ? (media.Playing ? "▶  " : "Ⅱ  ") + media.Artist : T("Waiting for music", "Ожидание музыки");
+        Artist.Text = ArtistLabel();
         Names.ToolTip = media.Album;
         if (wasPlaying != media.Playing) { Animate(Play, OpacityProperty, .55, 1); wasPlaying = media.Playing; }
         PlaybackGlyph.Data = media.Playing ? pauseSymbol : playSymbol;
@@ -112,7 +113,9 @@ public partial class Widget : Window
     void Activity()
     {
         if (!IsLoaded || hwnd == IntPtr.Zero) return;
-        timer.IsEnabled = IsVisible && media.Playing && mode > 0;
+        timer.IsEnabled = IsVisible && media.Playing && (mode > 0 || (o.IslandLyrics && !o.Game && timed));
+        var interval = TimeSpan.FromMilliseconds(timed && o.Lyrics && !o.Game ? (hasWords ? 65 : 140) : 250);
+        if (timer.Interval != interval) timer.Interval = interval;
         AudioState();
     }
     void Progress()
@@ -125,10 +128,10 @@ public partial class Widget : Window
             double target = media.Length > 0 ? Seek.ActualWidth * s / media.Length : 0;
             double prior = Fill.Width; Fill.Width = target;
             if (Motion && double.IsFinite(prior) && Math.Abs(target - prior) < 5 && media.Playing)
-                Fill.BeginAnimation(WidthProperty, new DoubleAnimation(prior, target, TimeSpan.FromMilliseconds(245)) { FillBehavior = FillBehavior.Stop });
+                Fill.BeginAnimation(WidthProperty, new DoubleAnimation(prior, target, timer.Interval) { FillBehavior = FillBehavior.Stop });
             else Fill.BeginAnimation(WidthProperty, null);
         }
-        if (mode == 2 && o.Lyrics) RenderLyrics(s);
+        if (o.Lyrics && !o.Game) RenderLyrics(s);
     }
     void Choose(Button b)
     {

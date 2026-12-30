@@ -14,6 +14,8 @@ public sealed class Options
     public static string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YandexMusicGlass");
     public bool Russian = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru", Top = true, Hover = true, Pin, Lock, Through, Game, Light, Reduced, Colors = true, Remember = true, HideIdle, Lyrics = true, Flash = true, AutoCollapse = true, Check, AutoSource = true, Volume = true;
     public int Mode = 0, Scale = 100, Opacity = 56, Radius = 24, Diffuse = 42, Glow = 48, Shine = 52, OpenDelay = 125, Speed = 100, Delay = 900, Font = 17, Style = 1, Sensitivity = 100, Intensity = 85, Fps = 30, Power = 1, Theme = 0, Interval = 7;
+    public bool OnlineLyrics, IslandLyrics, StandardLyrics = true;
+    public int LyricOffset, LyricOpacity = 96;
     public int? X, Y;
     public bool AnchorRight, AnchorBottom;
     public string Skip = "";
@@ -31,6 +33,8 @@ public sealed class Options
             o.Mode = Math.Clamp(o.Mode, 0, 2); o.Scale = Math.Clamp(o.Scale, 65, 180); o.Style = Math.Clamp(o.Style, 0, 4);
             o.Opacity = Math.Clamp(o.Opacity, 25, 92); o.Radius = Math.Clamp(o.Radius, 4, 36); o.Speed = Math.Clamp(o.Speed, 50, 200);
             o.OpenDelay = Math.Clamp(o.OpenDelay, 50, 750); o.Glow = Math.Clamp(o.Glow, 0, 100);
+            o.LyricOffset = Math.Clamp(o.LyricOffset, -10000, 10000);
+            o.LyricOpacity = Math.Clamp(o.LyricOpacity, 40, 100);
             o.Delay = Math.Clamp(o.Delay, 250, 10000); o.Font = Math.Clamp(o.Font, 12, 24); o.Fps = Math.Clamp(o.Fps, 10, 60);
             o.Theme = Math.Clamp(o.Theme, 0, 2); o.Power = Math.Clamp(o.Power, 0, 2); o.Interval = Math.Clamp(o.Interval, 1, 30);
             o.Shine = Math.Clamp(o.Shine, 0, 100); o.Diffuse = Math.Clamp(o.Diffuse, 0, 100);

@@ -96,8 +96,8 @@ partial class Tests
     {
         var prefs = (Options)field("o");
         // This trace supplies its own pointer events. Ignore unrelated physical mouse movement.
-        ((FrameworkElement)widget.FindName("Host")).IsHitTestVisible=false;
-        await Task.Delay(100);call("Pointer",[false]);call("Resize",[0]);await Task.Delay(400);
+        ((FrameworkElement)widget.FindName("Host")).IsHitTestVisible = false;
+        await Task.Delay(100); call("Pointer", [false]); call("Resize", [0]); await Task.Delay(400);
         Assert(!prefs.AutoSource, "isolated scene");
         void Pointer(bool inside) => call("Pointer", [inside]);
         string Phase() => field("phase").ToString()!;

@@ -30,7 +30,7 @@ partial class Tests
             var l = Lrc.Parse("[offset:100]\n[00:02.03][00:05]b\n[00:01.2]a");
             Assert(l.Length == 3 && l[0].Text == "a", "sort");
             Assert(Lrc.At(l, 1) == -1 && Lrc.At(l, 1.91) == 0 && Lrc.At(l, 4.91) == 2, "sync");
-            Assert(Lrc.Parse("plain")[0].Time == -1, "plain");
+            Assert(double.IsNaN(Lrc.Parse("plain")[0].Time), "plain");
             Assert(Sources.Known("ru.yandex.desktop.music.mod") && !Sources.Known("chrome.exe") && !Sources.Known("other-music.exe"), "source");
             Assert(!Sources.Toggle(Actions.Play, true) && Sources.Toggle(Actions.Play, false), "capabilities");
             Assert(Updates.Newer("v0.1.0", Updates.Repo + "/releases/tag/v0.1.0"), "stable");
@@ -41,10 +41,11 @@ partial class Tests
             var a = new Analyzer(); for (int i = 0; i < 2048; i++) a.Push(MathF.Sin(i * 2 * MathF.PI * 440 / 48000), 48000);
             float[] b = new float[36], w = new float[96]; a.Read(b, w); Console.WriteLine($"peak {b.Max()} index {Array.IndexOf(b, b.Max())}"); Assert(b.Max() > .8 && Array.IndexOf(b, b.Max()) is >= 12 and <= 15, "FFT"); a.Read(b, w); Assert(b.Max() > 0, "FFT retained between frames");
             a.Read(b, w, Environment.TickCount64 + 101); Assert(b.Max() == 0, "silence");
+            TestLyrics();
             Console.WriteLine(count + " checks passed");
             if (args.Length > 0)
             {
-                new Options { X = 75, Y = 170, Russian = false, AutoSource = args[0] == "live", Mode = 0, Hover = args[0] == "motion", AutoCollapse = args[0] == "motion", Flash = false, Reduced = args[0] == "shots" }.Save();
+                new Options { X = 75, Y = 170, Russian = false, AutoSource = args[0] is "live" or "lyrics", OnlineLyrics = args[0] == "lyrics", IslandLyrics = true, Mode = 0, Hover = args[0] == "motion", AutoCollapse = args[0] == "motion", Flash = false, Reduced = args[0] == "shots" }.Save();
                 var app = new Application(); var widget = new Widget();
                 widget.ContentRendered += async (_, _) => { try { await Smoke(widget, args); app.Shutdown(); } catch (Exception e) { Console.Error.WriteLine(e); app.Shutdown(1); } };
                 return app.Run(widget);
@@ -71,6 +72,7 @@ partial class Tests
         var media = Field("media");
         object Read(string key) => media.GetType().GetField(key)!.GetValue(media)!;
         Console.WriteLine($"title {Read("Title").ToString()!.Length > 0}, art {Read("Art") != null}, playing {Read("Playing")}, actions {Read("Allowed")}");
+        if (args[0] is "lyrics" or "browser" or "local") { await LyricsTest(widget, Field, (name, values) => Call(name, values), args); return; }
         if (args[0] == "motion") { await Motion(widget, Field, (name, values) => Call(name, values)); return; }
         for (int i = 0; i <= 2; i++)
         {

@@ -7,7 +7,7 @@ namespace Glass;
 
 public static class Updates
 {
-    public const string Repo = "https://github.com/StepErrrr/yandex-music-glass", Version = "0.1.0-beta.2";
+    public const string Repo = "https://github.com/StepErrrr/yandex-music-glass", Version = "0.1.0-beta.3";
     public static bool Newer(string tag, string url)
     {
         if (url != Repo + "/releases/tag/" + tag || !Regex.IsMatch(tag, @"^v\d{1,6}\.\d{1,6}\.\d{1,6}(-beta\.\d{1,6})?\z")) return false;

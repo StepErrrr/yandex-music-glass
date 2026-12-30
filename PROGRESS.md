@@ -8,3 +8,4 @@
 8. Published v0.1.0-beta.1. Clean restore and build, history scan, NuGet audit, package checks and both Windows CI jobs passed. Anonymous downloads returned HTTP 200 and matched all local hashes. Stable release pending manual matrix in docs/QA.md, memory optimization and integration gaps. CI follow-up: update the pinned checkout action to remove its Node 20 warning.
 9. Beta 2 UI implemented. Per-pixel glass, reversible hover state, calibrated spectrum, settings and live visual tests passed. Packaging and public verification next.
 10. Published v0.1.0-beta.2. Main and tag CI passed. All public assets downloaded with HTTP 200 and matching SHA-256. Additional native pointer smoke observed expansion and collapse without activation. Remaining checks and limits in docs/QA.md.
+11. Beta 3 adds optional LRCLIB and local timed lyrics. Live desktop play, pause, seek and local scroll tests passed. Web playback required login.
