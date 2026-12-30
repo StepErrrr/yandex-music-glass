@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.3
+
+Optional LRCLIB lookup with local overrides, bounded downloads, cancellation on track change and session-based timing. Added island and three-line views, a scrollable full document, timing correction, lyric opacity and real word markers. No bundled song lyrics.
+
 ## 0.1.0-beta.2
 
 - Replaced the near-opaque material with a 56% base alpha, separate album glow, tint, edge highlights and animated artwork.

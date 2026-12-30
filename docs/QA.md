@@ -1,3 +1,9 @@
+# Beta 3 verification
+
+26 offline assertions. An isolated WPF run used local timing markers and passed offset, manual hold, four-second recenter and layout checks. A live modified desktop session returned 40 timed rows via LRCLIB. The playback run passed 34 checks including pause, seek, resume, three views and clearing a disconnected source. An earlier track change produced 33 timed rows. Another recording provided plain text only. No user metadata or lyrics are included in these artifacts.
+
+Reproduce with dotnet run --project tests -c Release -- local. The optional lyrics transport harness sends track metadata to LRCLIB and temporarily controls playback. Run only on a consenting user's test machine. Hotkeys conflicted with the already running installed copy during these tests. Web playback prompted for login. Official unmodified desktop and browser playback, real word-synchronized recordings and interrupted networks still require manual coverage.
+
 # Beta 2 verification
 
 Windows 11 x64, Core i5-12400F and RTX 3070. Clean locked Release build with no warnings. NuGet reported no known vulnerabilities. The application executable launched and responded. All 481 ZIP files matched the publish folder. Installer compiled, installation was not repeated over an existing user installation.

@@ -1,6 +1,6 @@
 ![Yandex Music Glass](assets/banner.svg)
 
-[По-русски](README.ru.md) · [Download beta 2](https://github.com/StepErrrr/yandex-music-glass/releases/tag/v0.1.0-beta.2) · [Test report](docs/QA.md)
+[По-русски](README.ru.md) · [Download beta 3](https://github.com/StepErrrr/yandex-music-glass/releases/tag/v0.1.0-beta.3) · [Test report](docs/QA.md)
 
 A floating music controller for Windows 11 x64. Hover over the island for transport controls, expand to follow a local lyric file, or switch to a click-through capsule for games. The translucent material uses layered gradients and artwork colors. No desktop capture or native backdrop blur.
 
@@ -19,9 +19,15 @@ The animation above records the spectrum control during real loopback playback. 
 
 The widget screenshots are WPF renders with no track selected. The artwork, title and audio graph depend on your media session.
 
+## Synchronized lyrics · beta 3
+
+Enable **Settings → Music → Look up automatically · LRCLIB** or use the expanded panel to opt in. Each selected track sends title, artist, available album and duration to [LRCLIB](https://lrclib.net/docs), including manual browser selections. Verify the source first. Results stay in memory until the track changes. No credentials or Yandex account access. See [terms](https://lrclib.net/terms). Only use content you are authorized to display.
+
+Local UTF-8 LRC/TXT files take priority. Standard shows three lines. Enable the island line separately. Ctrl+Alt+T opens the full panel. Scroll to browse and wait four seconds to resume tracking. Pin the layout to keep it open. Positive timing values advance the display. Word highlights require enhanced LRC or Lyricsfile word markers. Plain text never receives invented timestamps. Missing metadata, incomplete provider coverage or conflicting versions can prevent matching.
+
 ## Install
 
-1. Download the [per-user installer](https://github.com/StepErrrr/yandex-music-glass/releases/download/v0.1.0-beta.2/YandexMusicGlass-Setup-x64.exe) or unzip the [portable build](https://github.com/StepErrrr/yandex-music-glass/releases/download/v0.1.0-beta.2/YandexMusicGlass-Portable-x64.zip) into a writable folder. The .NET runtime is included.
+1. Download the [per-user installer](https://github.com/StepErrrr/yandex-music-glass/releases/download/v0.1.0-beta.3/YandexMusicGlass-Setup-x64.exe) or unzip the [portable build](https://github.com/StepErrrr/yandex-music-glass/releases/download/v0.1.0-beta.3/YandexMusicGlass-Portable-x64.zip) into a writable folder. The .NET runtime is included.
 2. Compare `Get-FileHash .\YandexMusicGlass-Setup-x64.exe` with SHA256SUMS.txt on the release page. The beta is unsigned. Windows may warn about an unknown publisher. Keep SmartScreen enabled.
 3. Run setup or open YandexMusicGlass.exe from the extracted folder. Start playback, hover over the widget and click the chevron. Drag the title to reposition. Right-click for the tray menu. Exit before upgrading. Settings and imported files remain in `%LOCALAPPDATA%\YandexMusicGlass` after uninstall.
 
