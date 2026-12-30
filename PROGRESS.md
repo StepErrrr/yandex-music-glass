@@ -9,3 +9,4 @@
 9. Beta 2 UI implemented. Per-pixel glass, reversible hover state, calibrated spectrum, settings and live visual tests passed. Packaging and public verification next.
 10. Published v0.1.0-beta.2. Main and tag CI passed. All public assets downloaded with HTTP 200 and matching SHA-256. Additional native pointer smoke observed expansion and collapse without activation. Remaining checks and limits in docs/QA.md.
 11. Beta 3 adds optional LRCLIB and local timed lyrics. Live desktop play, pause, seek and local scroll tests passed. Web playback required login.
+12. Published v0.1.0-beta.3. Main and tag CI passed. Anonymous downloads returned HTTP 200 and matched SHA-256. Missing LRCLIB record verified. Browser playback requires a signed-in test session.
